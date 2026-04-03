@@ -1,9 +1,5 @@
 import streamlit as st
 
-# 🔹 ADDED ML (imports)
-from sklearn.linear_model import LinearRegression
-import numpy as np
-
 # Page config
 st.set_page_config(page_title="🏡  Interior Designer", layout="wide")
 st.title("🏡 AI Interior Designer")
@@ -96,19 +92,6 @@ def suggest_design(area, budget, style, rooms, floors):
     else:
         return f"Simple {style} design with minimal furniture and budget-friendly decor."
 
-# 🔹 ADDED ML (model training)
-X = np.array([
-    [500, 2, 1],
-    [1000, 3, 1],
-    [1500, 4, 2],
-    [2000, 5, 2],
-    [2500, 6, 3]
-])
-
-y = np.array([1, 2, 3, 4, 5])
-
-ml_model = LinearRegression()
-ml_model.fit(X, y)
 
 # Button
 if st.button("Get AI Suggestion"):
@@ -161,16 +144,3 @@ if st.button("Get AI Suggestion"):
         st.image("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6")
 
     st.success(suggestion)
-
-    # 🔹 ADDED ML (prediction output)
-    input_data = np.array([[area, rooms, floors]])
-    prediction = ml_model.predict(input_data)[0]
-
-    st.markdown("### 🤖 ML Suggestion")
-
-    if prediction < 2:
-        st.write("Basic Interior Design Recommended")
-    elif prediction < 4:
-        st.write("Standard Interior Design Recommended")
-    else:
-        st.write("Luxury Interior Design Recommended")
